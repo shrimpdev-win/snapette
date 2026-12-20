@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="library.css">
+  <title>Snapette</title>
+</head>
+<body>
+  <nav id="side">
+    <div class="hd"><i class="logo"></i><b data-i18n="library.title"></b></div>
+    <button class="pj" data-pj="all"><span data-i18n="library.all"></span><em id="cAll"></em></button>
+    <button class="pj" data-pj="unsorted"><span data-i18n="library.unsorted"></span><em id="cUnsorted"></em></button>
+    <div class="sec"><span data-i18n="library.projects"></span><button id="addProject" class="add" data-i18n-title="library.newProject">+</button></div>
+    <div id="projects"></div>
+  </nav>
+
+  <section id="listPane">
+    <div class="search"><input id="q" type="search" spellcheck="false" data-i18n-placeholder="library.search"></div>
+    <div id="list"></div>
+  </section>
+
+  <main id="detail">
+    <div id="empty" class="hint"></div>
+    <div id="pane" hidden>
+      <header class="dh">
+        <div class="ttl">
+          <h1 id="pName" title=""></h1>
+          <small id="pMeta"></small>
+        </div>
+        <div class="dacts">
+          <button id="dCopy" class="btn pri"></button>
+          <button id="dFloat" class="btn" data-i18n-title="result.floatTip"></button>
+          <button id="dExport" class="btn"></button>
+          <button id="dMore" class="btn icon"></button>
+        </div>
+      </header>
+      <div class="strip" id="pStrip"></div>
+      <div class="seg tabs" id="tabs">
+        <button data-tab="colors" data-i18n="library.tabColors"></button>
+        <button data-tab="contrast" data-i18n="library.tabContrast"></button>
+        <button data-tab="harmony" data-i18n="library.tabHarmony"></button>
+      </div>
+      <div id="tColors" class="tab"></div>
+      <div id="tContrast" class="tab"></div>
+      <div id="tHarmony" class="tab">
+        <div class="hwrap">
+          <div class="hl">
+            <svg id="wheel" viewBox="-110 -110 220 220" width="220" height="220"></svg>
+            <div class="sub2" data-i18n="harmony.base"></div>
+            <div id="bases"></div>
+            <p class="muted small" data-i18n="harmony.hint"></p>
+          </div>
+          <div id="hList"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+  <div id="toast"></div>
+
+  <script src="bridge.js"></script>
+  <script src="../shared/palette.js"></script>
+  <script src="../shared/colorname.js"></script>
+  <script src="../shared/formats.js"></script>
+  <script src="../shared/contrast.js"></script>
+  <script src="../shared/harmony.js"></script>
+  <script src="../shared/export.js"></script>
+  <script src="common.js"></script>
+  <script src="widgets.js"></script>
+  <script src="library.js"></script>
+</body>
+</html>

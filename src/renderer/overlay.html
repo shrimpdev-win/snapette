@@ -1,0 +1,81 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="overlay.css">
+  <title>Snapette</title>
+</head>
+<body data-phase="hidden">
+  <canvas id="bg"></canvas>
+  <div id="dim"></div>
+  <div id="screenHi"></div>
+  <div id="crossH" class="cross h"></div>
+  <div id="crossV" class="cross v"></div>
+  <div id="sel">
+    <i data-h="nw"></i><i data-h="n"></i><i data-h="ne"></i><i data-h="e"></i>
+    <i data-h="se"></i><i data-h="s"></i><i data-h="sw"></i><i data-h="w"></i>
+  </div>
+  <div id="size" class="mono"></div>
+
+  <div id="toolbar" class="pnl">
+    <div class="seg" id="modes">
+      <button data-mode="drag"><span class="mi" data-icon="rect"></span><span data-i18n="mode.drag"></span></button>
+      <button data-mode="box"><span class="mi" data-icon="box"></span><span data-i18n="mode.box"></span></button>
+      <button data-mode="screen"><span class="mi" data-icon="screen"></span><span data-i18n="mode.screen"></span></button>
+    </div>
+    <div class="stp"><span data-i18n="toolbar.colors"></span><button id="cMinus">−</button><b id="cCount" class="mono">6</b><button id="cPlus">+</button></div>
+    <div class="stp" data-i18n-title="toolbar.mergeTip"><span data-i18n="toolbar.merge"></span><button id="mMinus">−</button><b id="mDelta" class="mono">10</b><button id="mPlus">+</button></div>
+    <div class="stp"><span data-i18n="toolbar.format"></span><button id="fmtBtn" class="fmtbtn mono">HEX</button></div>
+    <button id="closeBtn" class="x" data-i18n-title="toolbar.close"></button>
+  </div>
+
+  <div id="guide" class="pnl"><h3 id="guideTitle"></h3><p id="guideBody"></p></div>
+
+  <div id="loupe" class="pnl">
+    <canvas id="loupeC" width="154" height="154"></canvas>
+    <div class="li"><i id="loupeSw"></i><b id="loupeHex" class="mono"></b><span id="loupeXY" class="mono"></span></div>
+  </div>
+
+  <div id="live" class="pnl"></div>
+
+  <div id="result" class="pnl">
+    <div class="rh">
+      <div class="rh-l">
+        <div class="seg sm" id="viewTabs">
+          <button data-view="palette" data-i18n="result.viewPalette"></button><button data-view="contrast" data-i18n="result.viewContrast"></button>
+        </div>
+        <span id="resSize" class="muted mono"></span>
+      </div>
+      <div class="seg sm" id="fmtTabs">
+        <button data-fmt="hex">HEX</button><button data-fmt="rgb">RGB</button><button data-fmt="hsl">HSL</button><button data-fmt="css">CSS</button><button data-fmt="tailwind">TW</button>
+      </div>
+    </div>
+    <div class="pcs" id="chips"></div>
+    <div id="contrast"></div>
+    <div class="acts">
+      <div class="selacts">
+        <button id="aAll" class="btn" data-i18n="result.selectAll"></button>
+        <button id="aNone" class="btn" data-i18n="result.selectNone"></button>
+        <button id="aInvert" class="btn" data-i18n="result.invert"></button>
+        <span id="selCount" class="muted"></span>
+      </div>
+      <button id="aMenu" class="btn"><span class="mi" data-icon="more"></span><span data-i18n="result.actions"></span> ▾</button>
+      <button id="aCopy" class="btn pri"><span class="mi" data-icon="copy"></span><span data-i18n="result.copyAll"></span></button>
+    </div>
+  </div>
+
+  <div id="toast" class="pnl"><b>✓</b><span id="toastText"></span></div>
+  <div id="hints"></div>
+
+  <script src="bridge.js"></script>
+  <script src="../shared/palette.js"></script>
+  <script src="../shared/colorname.js"></script>
+  <script src="../shared/formats.js"></script>
+  <script src="../shared/contrast.js"></script>
+  <script src="../shared/export.js"></script>
+  <script src="common.js"></script>
+  <script src="widgets.js"></script>
+  <script src="overlay.js"></script>
+</body>
+</html>

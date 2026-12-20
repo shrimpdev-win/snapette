@@ -1,0 +1,45 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="common.css">
+  <link rel="stylesheet" href="box.css">
+  <title>Snapette</title>
+</head>
+<body>
+  <div id="tab" class="hit">
+    <i id="dot"></i><b id="label"></b><span id="meta" class="mono"></span>
+    <button id="pin" class="ib on" data-i18n-title="box.pin"></button>
+    <button id="pause" class="ib"></button>
+    <button id="close" class="ib" data-i18n-title="box.close"></button>
+  </div>
+  <div id="frame">
+    <i class="hit" data-h="nw"></i><i class="hit" data-h="n"></i><i class="hit" data-h="ne"></i><i class="hit" data-h="e"></i>
+    <i class="hit" data-h="se"></i><i class="hit" data-h="s"></i><i class="hit" data-h="sw"></i><i class="hit" data-h="w"></i>
+  </div>
+  <div id="bar" class="hit pnl">
+    <div id="chips"></div>
+    <div id="msg"></div>
+    <div class="vd"></div>
+    <div class="side">
+      <div class="row"><button id="copy" class="btn pri"></button><button id="save" class="ib sv" data-i18n-title="box.save"></button></div>
+      <div class="row">
+        <div class="seg sm" id="refresh">
+          <button data-r="realtime" data-i18n="refresh.realtime"></button>
+          <button data-r="1s" data-i18n="refresh.1s"></button>
+          <button data-r="manual" data-i18n="refresh.manual"></button>
+        </div>
+        <button id="refreshNow" class="ib" data-i18n-title="box.refreshNow"></button>
+      </div>
+    </div>
+  </div>
+
+  <script src="bridge.js"></script>
+  <script src="../shared/palette.js"></script>
+  <script src="../shared/colorname.js"></script>
+  <script src="../shared/formats.js"></script>
+  <script src="common.js"></script>
+  <script src="widgets.js"></script>
+  <script src="box.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+html, body { background: #16161e; height: 100%; overflow: hidden; }
+#card { position: fixed; inset: 0; display: flex; flex-direction: column; background: #16161e; border: 1px solid #34344a; overflow: hidden; }
+header { height: 28px; flex: none; display: flex; align-items: center; gap: 2px; padding: 0 4px 0 10px; font-size: 11.5px; cursor: move; }
+header b { font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+#note { flex: 1; color: var(--live); font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 8px; }
+#note.err { color: #ff9f8a; }
+.ib { width: 22px; height: 22px; flex: none; border-radius: 6px; display: inline-flex; align-items: center; justify-content: center; color: #ccc; opacity: .75; }
+.ib:hover { background: rgba(255, 255, 255, .12); opacity: 1; }
+.ib .ico { width: 13px; height: 13px; }
+#pin:not(.on) { opacity: .35; }
+#pin.on { color: var(--accent-hover); opacity: 1; }
+#sw { flex: 1; display: flex; gap: 3px; padding: 0 6px 6px; min-height: 0; }
+#sw i { flex: 1; min-width: 0; min-height: 0; border-radius: 7px; cursor: pointer; position: relative; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .12); transition: transform .1s; }
+#sw i:hover { transform: translateY(-1px); box-shadow: 0 0 0 2px #fff; }
+#sw i span { position: absolute; left: 4px; bottom: 3px; font: 600 9.5px 'Cascadia Mono', Consolas, monospace; opacity: 0; transition: opacity .12s; white-space: nowrap; }
+#sw:hover i span, #sw i.copied span { opacity: .95; }
+/* Taller than wide: stack the swatches vertically. */
+@media (max-aspect-ratio: 1/1) {
+  #sw { flex-direction: column; }
+}

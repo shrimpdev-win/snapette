@@ -1,0 +1,35 @@
+[package]
+name = "snapette"
+version = "0.1.3"
+description = "Extract a color palette from any region of your screen"
+authors = ["shrimpdev <shrimpdev001@gmail.com>"]
+license = "GPL-3.0-only"
+homepage = "https://shrimpdev.win/en/programs/snapette/"
+repository = "https://github.com/shrimpdev-win/snapette"
+rust-version = "1.88"
+edition = "2021"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-global-shortcut = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-notification = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-autostart = "2"
+tauri-plugin-clipboard-manager = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sys-locale = "0.3"
+tokio = { version = "1", features = ["time"] }
+png = "0.17"
+windows-sys = { version = "0.59", features = ["Win32_Foundation", "Win32_Graphics_Gdi", "Win32_UI_WindowsAndMessaging"] }
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+panic = "abort"
+strip = true

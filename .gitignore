@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.smoke*/
+qa-artifacts/
+test-results/
+playwright-report/
+.vscode/
+.idea/
+.env
+.env.*
+*.log
+*.local
+.DS_Store
+Thumbs.db
+src-tauri/target/
+src-tauri/gen/
+/installer/target/

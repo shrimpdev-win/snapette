@@ -1,0 +1,41 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: |
+            src-tauri
+            installer
+
+      - name: Run JS unit tests
+        run: node --test "test/*.test.js"
+
+      - name: Run Rust unit tests (app)
+        run: cargo test --locked --manifest-path src-tauri/Cargo.toml
+
+      - name: Run Rust clippy (app)
+        run: cargo clippy --locked --all-targets --manifest-path src-tauri/Cargo.toml -- -D warnings
+
+      - name: Run Rust unit tests (installer)
+        run: cargo test --locked --manifest-path installer/Cargo.toml
+
+      - name: Run Rust clippy (installer)
+        run: cargo clippy --locked --all-targets --manifest-path installer/Cargo.toml -- -D warnings
